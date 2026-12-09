@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Job Success AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#17243b}
+header{background:#102c55;color:white;padding:22px 18px}
+header h1{margin:0;font-size:24px}
+header p{color:#cbd9ed}
+main{max-width:650px;margin:25px auto;padding:15px}
+.hero{text-align:center;padding:25px 10px}
+.hero h2{font-size:30px;color:#12396c}
+.card{background:white;padding:20px;margin:15px 0;border-radius:14px;box-shadow:0 3px 15px #0000000d}
+label{display:block;margin:14px 0 7px;font-weight:bold}
+input,textarea,select{width:100%;padding:13px;border:1px solid #ccd5e2;border-radius:8px;font-size:16px}
+button{background:#1764d1;color:white;border:0;padding:14px;border-radius:9px;font-size:16px;width:100%;margin-top:15px;font-weight:bold}
+.result{white-space:pre-wrap;line-height:1.6}
+footer{text-align:center;padding:25px;color:#68758a}
+</style>
+</head>
+<body>
+<header>
+<h1>🌍 Global Job Success AI</h1>
+<p>Your international career starts here</p>
+</header>
+<main>
+<section class="hero">
+<h2>Build Your International Career</h2>
+<p>Create your professional CV and prepare for your next job opportunity.</p>
+</section>
+<div class="card">
+<h3>📄 CV Builder</h3>
+<label>Full name</label>
+<input id="name" placeholder="Your full name">
+<label>Email</label>
+<input id="email" type="email" placeholder="Your email">
+<label>Target job</label>
+<input id="job" placeholder="Example: Logistics assistant">
+<label>Experience and skills</label>
+<textarea id="skills" rows="4" placeholder="Describe your experience and skills"></textarea>
+<button onclick="makeCV()">Generate my CV</button>
+<div id="result" class="result"></div>
+</div>
+<div class="card">
+<h3>🎯 Interview Preparation</h3>
+<p>Prepare yourself for international job interviews.</p>
+<label>Target position</label>
+<input id="interview" placeholder="Enter the job title">
+<button onclick="prepare()">Get interview questions</button>
+<div id="questions" class="result"></div>
+</div>
+</main>
+<footer>© 2026 Global Job Success AI</footer>
+<script>
+function makeCV(){
+let n=document.getElementById('name').value;
+let e=document.getElementById('email').value;
+let j=document.getElementById('job').value;
+let s=document.getElementById('skills').value;
+if(!n||!j){alert('Please enter your name and target job');return}
+document.getElementById('result').textContent=
+'YOUR PROFESSIONAL PROFILE\n\nName: '+n+
+'\nEmail: '+e+'\nTarget position: '+j+
+'\n\nExperience and skills:\n'+s+
+'\n\nComplete and verify your information before sending your CV.';
+}
+function prepare(){
+let j=document.getElementById('interview').value;
+if(!j){alert('Enter your target position');return}
+document.getElementById('questions').textContent=
+'Interview questions for '+j+':\n\n1. Tell me about yourself.\n\n2. Why do you want this job?\n\n3. What are your main skills?\n\n4. What are your strengths?\n\n5. Why should we hire you?';
+}
+</script>
+</body>
+</html>
