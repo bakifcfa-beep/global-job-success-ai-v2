@@ -4,44 +4,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Global Job Success AI - Create professional CVs and prepare for international job interviews.">
+<meta name="description" content="Global Job Success AI : créez votre CV professionnel et préparez vos entretiens pour trouver un emploi à l'international.">
 <title>Global Job Success AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#17243b}
-header{background:#102c55;color:white;padding:22px 16px}
-nav{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{font-size:20px;font-weight:bold}
-select{padding:10px;border-radius:8px;border:1px solid #ccd5e2}
-main{max-width:850px;margin:25px auto;padding:15px}
-.hero{text-align:center;background:linear-gradient(135deg,#102c55,#1764a1);color:white;padding:38px 20px;border-radius:16px}
-.hero h1{font-size:30px;margin:0 0 12px}
-.hero p{line-height:1.6}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#17243b}
+header{background:#102a50;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:21px;font-weight:bold}
+select{padding:10px;border-radius:8px}
+main{max-width:950px;margin:25px auto;padding:15px}
+.hero{background:linear-gradient(135deg,#102a50,#1764a1);color:white;padding:35px 22px;border-radius:15px;text-align:center}
+.hero h1{font-size:29px}
+.hero p{line-height:1.7}
 .card{background:white;padding:22px;margin:20px 0;border-radius:14px;box-shadow:0 3px 15px #0000000d}
-h2{color:#12396c}
-h3{margin-top:0}
-label{display:block;margin:14px 0 7px;font-weight:bold}
-input,textarea,select{width:100%;padding:13px;border:1px solid #ccd5e2;border-radius:8px;font-size:16px;background:white}
+h2{color:#1764a1;font-size:21px}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,textarea{width:100%;padding:13px;border:1px solid #ccd6e2;border-radius:8px;font-size:15px}
 textarea{min-height:100px;resize:vertical}
-button{background:#1764a1;color:white;border:0;padding:14px;border-radius:9px;font-size:16px;font-weight:bold;width:100%;margin-top:15px;cursor:pointer}
-button:hover{background:#102c55}
-.secondary{background:#e8f0fa;color:#12396c}
-.result{white-space:pre-wrap;line-height:1.7;background:#f5f8fc;padding:15px;border-radius:9px;margin-top:15px;overflow-wrap:anywhere}
+button{background:#1764a1;color:white;border:0;padding:14px 18px;border-radius:9px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:15px;width:100%}
+button:hover{background:#102a50}
+.secondary{background:#e6effa;color:#102a50}
+.result{background:#f7faff;padding:20px;border-radius:10px;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
 .hidden{display:none}
-footer{text-align:center;padding:25px;color:#68758a}
-.small{font-size:13px;color:#68758a;line-height:1.5}
+footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
 </style>
 </head>
 <body>
 
 <header>
-<nav>
 <div class="logo">🌍 Global Job Success AI</div>
 <select id="language" onchange="changeLanguage()">
 <option value="fr">Français</option>
 <option value="en">English</option>
 </select>
-</nav>
 </header>
 
 <main>
@@ -52,13 +47,13 @@ footer{text-align:center;padding:25px;color:#68758a}
 
 <section class="card">
 <h2 id="cvTitle">📄 Générateur de CV professionnel</h2>
-<p id="cvIntro">Remplissez les informations ci-dessous pour créer votre profil professionnel.</p>
+<p id="cvIntro">Remplissez les informations suivantes pour créer votre CV.</p>
 
 <label id="nameLabel">Nom complet</label>
 <input id="name" placeholder="Votre nom complet">
 
 <label id="emailLabel">Adresse e-mail</label>
-<input id="email" type="email" placeholder="exemple@email.com">
+<input id="email" type="email" placeholder="exemple@gmail.com">
 
 <label id="countryLabel">Pays de résidence</label>
 <input id="country" placeholder="Exemple : Bénin">
@@ -73,22 +68,25 @@ footer{text-align:center;padding:25px;color:#68758a}
 <textarea id="experience" placeholder="Décrivez vos expériences, même informelles"></textarea>
 
 <label id="skillsLabel">Compétences</label>
-<textarea id="skills" placeholder="Exemple : logistique, agriculture, informatique..."></textarea>
+<textarea id="skills" placeholder="Logistique, agriculture, informatique..."></textarea>
 
-<label id="languageLabel">Langues parlées</label>
+<label id="languagesLabel">Langues parlées</label>
 <input id="languages" placeholder="Français, anglais...">
 
-<button onclick="generateCV()" id="cvButton">Créer mon CV</button>
+<button onclick="generateCV()" id="generateButton">Créer mon CV</button>
+
 <div id="cvResult" class="hidden">
+<h2 id="previewTitle">Aperçu de votre CV</h2>
 <div class="result" id="cvOutput"></div>
 <button onclick="downloadCV()" id="downloadButton">⬇ Télécharger mon CV</button>
 <button class="secondary" onclick="copyCV()" id="copyButton">Copier mon CV</button>
+<button class="secondary" onclick="printCV()" id="printButton">Imprimer / Enregistrer en PDF</button>
 </div>
 </section>
 
 <section class="card">
 <h2 id="interviewTitle">🎯 Préparation aux entretiens</h2>
-<p id="interviewIntro">Préparez-vous aux questions fréquentes des recruteurs internationaux.</p>
+<p id="interviewIntro">Préparez-vous aux questions fréquentes des recruteurs.</p>
 <label id="positionLabel">Poste visé</label>
 <input id="interview" placeholder="Exemple : Agent logistique">
 <button onclick="prepareInterview()" id="interviewButton">Générer mes questions</button>
@@ -96,7 +94,7 @@ footer{text-align:center;padding:25px;color:#68758a}
 </section>
 
 <section class="card">
-<h2 id="tipsTitle">🌍 Conseils pour travailler à l'étranger</h2>
+<h2 id="tipsTitle">🌐 Conseils pour travailler à l'étranger</h2>
 <ul id="tips">
 <li>Préparez un CV adapté au pays ciblé.</li>
 <li>Vérifiez les conditions de visa et de permis de travail.</li>
@@ -106,7 +104,9 @@ footer{text-align:center;padding:25px;color:#68758a}
 </ul>
 </section>
 
-<p class="small" id="disclaimer">Cette plateforme fournit des outils d'aide à la candidature. Elle ne garantit ni emploi, ni visa, ni recrutement.</p>
+<p style="font-size:12px;color:#64748b" id="disclaimer">
+Cette plateforme fournit des outils d'aide à la candidature. Elle ne garantit ni emploi, ni visa, ni recrutement.
+</p>
 </main>
 
 <footer>
@@ -114,62 +114,87 @@ footer{text-align:center;padding:25px;color:#68758a}
 </footer>
 
 <script>
-let currentCV = "";
+let currentCV="";
 
-const translations = {
+const translations={
 fr:{
 heroTitle:"Construisez votre carrière internationale",
 heroText:"Créez votre CV professionnel, préparez vos entretiens et avancez vers votre prochain emploi à l'étranger.",
 cvTitle:"📄 Générateur de CV professionnel",
-cvIntro:"Remplissez les informations ci-dessous pour créer votre profil professionnel.",
-nameLabel:"Nom complet",emailLabel:"Adresse e-mail",countryLabel:"Pays de résidence",
-jobLabel:"Poste recherché",educationLabel:"Formation et diplômes",
-experienceLabel:"Expériences professionnelles",skillsLabel:"Compétences",
-languageLabel:"Langues parlées",cvButton:"Créer mon CV",
-downloadButton:"⬇ Télécharger mon CV",copyButton:"Copier mon CV",
+cvIntro:"Remplissez les informations suivantes pour créer votre CV.",
+nameLabel:"Nom complet",emailLabel:"Adresse e-mail",
+countryLabel:"Pays de résidence",jobLabel:"Poste recherché",
+educationLabel:"Formation et diplômes",
+experienceLabel:"Expériences professionnelles",
+skillsLabel:"Compétences",languagesLabel:"Langues parlées",
+generateButton:"Créer mon CV",previewTitle:"Aperçu de votre CV",
+downloadButton:"⬇ Télécharger mon CV",
+copyButton:"Copier mon CV",
+printButton:"Imprimer / Enregistrer en PDF",
 interviewTitle:"🎯 Préparation aux entretiens",
-interviewIntro:"Préparez-vous aux questions fréquentes des recruteurs internationaux.",
-positionLabel:"Poste visé",interviewButton:"Générer mes questions",
-tipsTitle:"🌍 Conseils pour travailler à l'étranger",
+interviewIntro:"Préparez-vous aux questions fréquentes des recruteurs.",
+positionLabel:"Poste visé",
+interviewButton:"Générer mes questions",
+tipsTitle:"🌐 Conseils pour travailler à l'étranger",
 disclaimer:"Cette plateforme fournit des outils d'aide à la candidature. Elle ne garantit ni emploi, ni visa, ni recrutement.",
 required:"Veuillez remplir votre nom, votre e-mail et le poste recherché.",
 questions:"QUESTIONS POUR VOTRE ENTRETIEN",
 copied:"CV copié !",
-questionsList:["Présentez-vous et parlez de votre parcours.","Pourquoi souhaitez-vous occuper ce poste ?","Quelles sont vos principales compétences ?","Comment gérez-vous les difficultés au travail ?","Pourquoi souhaitez-vous travailler dans notre entreprise ?","Quelles sont vos disponibilités ?","Pourquoi devrions-nous vous recruter ?"]
+questionsList:[
+"Présentez-vous et parlez de votre parcours.",
+"Pourquoi souhaitez-vous occuper ce poste ?",
+"Quelles sont vos principales compétences ?",
+"Comment gérez-vous les difficultés au travail ?",
+"Pourquoi devrions-nous vous recruter ?",
+"Êtes-vous disponible pour travailler à l'étranger ?"
+]
 },
 en:{
 heroTitle:"Build Your International Career",
 heroText:"Create your professional CV, prepare for interviews and move closer to your next international job.",
 cvTitle:"📄 Professional CV Builder",
-cvIntro:"Fill in the information below to create your professional profile.",
-nameLabel:"Full name",emailLabel:"Email address",countryLabel:"Country of residence",
-jobLabel:"Desired position",educationLabel:"Education and qualifications",
-experienceLabel:"Professional experience",skillsLabel:"Skills",
-languageLabel:"Languages spoken",cvButton:"Create my CV",
-downloadButton:"⬇ Download my CV",copyButton:"Copy my CV",
+cvIntro:"Fill in the information below to create your CV.",
+nameLabel:"Full name",emailLabel:"Email address",
+countryLabel:"Country of residence",jobLabel:"Desired position",
+educationLabel:"Education and qualifications",
+experienceLabel:"Professional experience",
+skillsLabel:"Skills",languagesLabel:"Languages spoken",
+generateButton:"Create my CV",previewTitle:"CV Preview",
+downloadButton:"⬇ Download my CV",
+copyButton:"Copy my CV",
+printButton:"Print / Save as PDF",
 interviewTitle:"🎯 Interview Preparation",
-interviewIntro:"Prepare for common international recruitment interview questions.",
-positionLabel:"Target position",interviewButton:"Generate my questions",
-tipsTitle:"🌍 Tips for working abroad",
+interviewIntro:"Prepare for common recruitment interview questions.",
+positionLabel:"Target position",
+interviewButton:"Generate questions",
+tipsTitle:"🌐 Tips for working abroad",
 disclaimer:"This platform provides job application assistance. It does not guarantee employment, a visa or recruitment.",
 required:"Please enter your name, email and desired position.",
-copied:"CV copied!",
 questions:"INTERVIEW QUESTIONS",
-questionsList:["Tell me about yourself and your background.","Why are you interested in this position?","What are your main skills?","How do you handle workplace challenges?","Why do you want to work for our company?","When are you available to start?","Why should we hire you?"]
+copied:"CV copied!",
+questionsList:[
+"Tell me about yourself and your background.",
+"Why are you interested in this position?",
+"What are your main skills?",
+"How do you handle difficulties at work?",
+"Why should we hire you?",
+"Are you available to work abroad?"
+]
 }
 };
 
 function changeLanguage(){
 const lang=document.getElementById("language").value;
 const t=translations[lang];
+document.documentElement.lang=lang;
 Object.keys(t).forEach(key=>{
 const el=document.getElementById(key);
 if(el && typeof t[key]==="string") el.textContent=t[key];
 });
-document.documentElement.lang=lang;
-document.getElementById("tips").innerHTML=lang==="fr"
-? "<li>Préparez un CV adapté au pays ciblé.</li><li>Vérifiez les conditions de visa et de permis de travail.</li><li>Recherchez les offres sur les sites officiels.</li><li>Ne payez jamais pour une promesse d'embauche garantie.</li><li>Préparez-vous aux entretiens avant de postuler.</li>"
-: "<li>Prepare a CV adapted to your target country.</li><li>Check visa and work permit requirements.</li><li>Search for jobs on official websites.</li><li>Never pay for a guaranteed job promise.</li><li>Prepare for interviews before applying.</li>";
+const tips=document.getElementById("tips");
+tips.innerHTML=lang==="fr"
+?"<li>Préparez un CV adapté au pays ciblé.</li><li>Vérifiez les conditions de visa et de permis de travail.</li><li>Recherchez les offres sur les sites officiels.</li><li>Ne payez jamais pour une promesse d'embauche garantie.</li><li>Préparez-vous aux entretiens avant de postuler.</li>"
+:"<li>Prepare a CV adapted to your target country.</li><li>Check visa and work permit requirements.</li><li>Search for jobs on official websites.</li><li>Never pay for a guaranteed job offer.</li><li>Prepare before attending interviews.</li>";
 }
 
 function generateCV(){
@@ -178,25 +203,30 @@ const t=translations[lang];
 const name=document.getElementById("name").value.trim();
 const email=document.getElementById("email").value.trim();
 const job=document.getElementById("job").value.trim();
-if(!name||!email||!job){alert(t.required);return;}
-if(!document.getElementById("email").checkValidity()){
-alert("Please enter a valid email address.");return;
-}
-const country=document.getElementById("country").value;
-const education=document.getElementById("education").value;
-const experience=document.getElementById("experience").value;
-const skills=document.getElementById("skills").value;
-const languages=document.getElementById("languages").value;
 
-currentCV=(lang==="fr"?"CURRICULUM VITAE":"CURRICULUM VITAE")+"\n\n"+
+if(!name||!email||!job){
+alert(t.required);
+return;
+}
+if(!document.getElementById("email").checkValidity()){
+alert("Adresse e-mail invalide.");
+return;
+}
+
+const fields=lang==="fr"?
+["PROFIL PROFESSIONNEL","FORMATION","EXPÉRIENCE PROFESSIONNELLE","COMPÉTENCES","LANGUES"]:
+["PROFESSIONAL PROFILE","EDUCATION","PROFESSIONAL EXPERIENCE","SKILLS","LANGUAGES"];
+
+currentCV=
+"CURRICULUM VITAE\n\n"+
 name.toUpperCase()+"\n"+email+"\n"+
-(lang==="fr"?"Pays : ":"Country: ")+country+"\n\n"+
-(lang==="fr"?"PROFIL PROFESSIONNEL":"PROFESSIONAL PROFILE")+"\n"+
-(lang==="fr"?"Poste recherché : ":"Desired position: ")+job+"\n\n"+
-(lang==="fr"?"FORMATION":"EDUCATION")+"\n"+(education||"Non renseignée")+"\n\n"+
-(lang==="fr"?"EXPÉRIENCE PROFESSIONNELLE":"WORK EXPERIENCE")+"\n"+(experience||"Non renseignée")+"\n\n"+
-(lang==="fr"?"COMPÉTENCES":"SKILLS")+"\n"+(skills||"Non renseignées")+"\n\n"+
-(lang==="fr"?"LANGUES":"LANGUAGES")+"\n"+(languages||"Non renseignées")+"\n";
+(lang==="fr"?"Pays : ":"Country: ")+document.getElementById("country").value+
+"\n\n"+fields[0]+"\n"+
+(lang==="fr"?"Poste recherché : ":"Desired position: ")+job+
+"\n\n"+fields[1]+"\n"+document.getElementById("education").value+
+"\n\n"+fields[2]+"\n"+document.getElementById("experience").value+
+"\n\n"+fields[3]+"\n"+document.getElementById("skills").value+
+"\n\n"+fields[4]+"\n"+document.getElementById("languages").value;
 
 document.getElementById("cvOutput").textContent=currentCV;
 document.getElementById("cvResult").classList.remove("hidden");
@@ -219,8 +249,18 @@ try{
 await navigator.clipboard.writeText(currentCV);
 alert(translations[document.getElementById("language").value].copied);
 }catch(e){
-alert("Please select and copy the CV manually.");
+alert("Copiez le texte depuis l'aperçu de votre CV.");
 }
+}
+
+function printCV(){
+if(!currentCV)return;
+const w=window.open("","_blank");
+if(!w){alert("Autorisez les fenêtres pop-up pour imprimer.");return;}
+w.document.write("<html><head><title>Mon CV</title><style>body{font-family:Arial;padding:35px;white-space:pre-wrap;line-height:1.7}</style></head><body></body></html>");
+w.document.body.textContent=currentCV;
+w.document.close();
+w.print();
 }
 
 function prepareInterview(){
@@ -231,12 +271,12 @@ if(!job){
 alert(lang==="fr"?"Entrez le poste recherché.":"Enter your target position.");
 return;
 }
-const heading=t.questions+"\n"+job.toUpperCase()+"\n\n";
-const output=heading+t.questionsList.map((q,i)=>(i+1)+". "+q).join("\n\n")+
+const result=t.questions+"\n\n"+job.toUpperCase()+"\n\n"+
+t.questionsList.map((q,i)=>(i+1)+". "+q).join("\n\n")+
 "\n\n"+(lang==="fr"?"Conseil : préparez des réponses concrètes basées sur vos expériences.":"Tip: prepare specific answers based on your experience.");
-const result=document.getElementById("interviewResult");
-result.textContent=output;
-result.classList.remove("hidden");
+const box=document.getElementById("interviewResult");
+box.textContent=result;
+box.classList.remove("hidden");
 }
 </script>
 </body>
